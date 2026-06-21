@@ -11,24 +11,25 @@
 ### Prompt 1 — Browse grid + search + pagination
 
 ```
-Next.js 14 App Router, TypeScript, Tailwind. Set up the homepage to fetch 
-from TMDB's /discover/movie endpoint for browsing and /search/movie for 
-search, both server-side via a fetch wrapper in lib/tmdb.ts with the 
-API key in an env var (TMDB_API_KEY).
+I've already set up a Next.js project with App Router, TypeScript, 
+and Tailwind. Now I need the homepage built out fetch data from TMDB 
+using the /discover/movie endpoint for browsing and /search/movie for 
+search, both through a fetch wrapper in lib/tmdb.ts, with the API key 
+pulled from an env var (TMDB_API_KEY).
 
 Build:
-- MovieCard component (poster via TMDB image CDN at /t/p/w500, title, 
+1. MovieCard component (poster via TMDB image CDN at /t/p/w500, title, 
   release_year parsed from release_date, vote_average rounded to 1 decimal)
-- MovieGrid component rendering a responsive grid (CSS grid, 
+2. MovieGrid component rendering a responsive grid (CSS grid, 
   2 cols mobile / 3-4 tablet / 5-6 desktop)
-- SearchBar with debounced input (300ms) that switches the grid's data 
+3. SearchBar with debounced input (300ms) that switches the grid's data 
   source between discover and search results
-- Pagination using TMDB's page param — Next/Previous buttons only, 
+4. Pagination using TMDB's page param — Next/Previous buttons only, 
   no infinite scroll/IntersectionObserver. Cap results at 12 per page 
   even though TMDB returns 20, so slice the response array.
 
 Type the TMDB response shapes explicitly, don't use `any`. Keep state 
-management to useState/useEffect no need for Zustand or context here, 
+management to useState/useEffect — no need for Zustand or context here, 
 scope doesn't justify it.
 ```
 
