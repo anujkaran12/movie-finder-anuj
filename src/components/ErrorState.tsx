@@ -47,7 +47,7 @@ export default function ErrorState({ message }: ErrorStateProps) {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-4 focus:ring-white/15"
+        className="mt-6 inline-flex h-11 items-center justify-center gap-2 p-4 rounded-xl border border-white/10 bg-white text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-4 focus:ring-white/15"
       >
         <RefreshCw aria-hidden="true" className="h-4 w-4" />
         Try again
