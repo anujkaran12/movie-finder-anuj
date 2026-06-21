@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import FavoriteButton from "@/components/FavoriteButton";
 import { getMovieDetails } from "@/lib/tmdb";
-import { ChevronLeft } from "lucide-react";
+import { AlertTriangle, ChevronLeft, RefreshCw } from "lucide-react";
 
 type MoviePageProps = {
   params: Promise<{ id: string }>;
@@ -19,9 +19,21 @@ function getErrorStatus(error: unknown) {
 }
 
 function getErrorMessage(error: unknown) {
-  return error instanceof Error
-    ? error.message
-    : "Unable to load this movie right now.";
+  const message = error instanceof Error ? error.message.toLowerCase() : "";
+
+  if (
+    message.includes("tmdb credentials") ||
+    message.includes("tmdb_access_token") ||
+    message.includes("tmdb_api_key")
+  ) {
+    return "Movie data is not configured yet. Please check the TMDB API key in the environment file.";
+  }
+
+  if (message.includes("unable to reach tmdb") || message.includes("fetch failed")) {
+    return "We could not connect to the movie service. Please check your internet connection and try again.";
+  }
+
+  return "Something went wrong while loading this movie. Please try again in a moment.";
 }
 
 export async function generateMetadata({
@@ -61,19 +73,41 @@ export default async function MoviePage({ params }: MoviePageProps) {
           href="/"
           className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 transition hover:text-white"
         >
+          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           Back to movies
         </Link>
 
-        <section className="mt-16 rounded-2xl border border-white/10 bg-white/[0.04] p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-400">
+        <section
+          role="alert"
+          className="mt-16 rounded-xl border border-red-300/15 bg-red-950/20 px-6 py-12 text-center shadow-lg shadow-black/20 sm:px-8"
+        >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-red-200/15 bg-red-400/10 text-red-200">
+            <AlertTriangle aria-hidden="true" className="h-6 w-6" />
+          </div>
+          <p className="mt-5 text-sm font-semibold uppercase tracking-[0.2em] text-red-100/70">
             Movie details unavailable
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">
-            Could not load this movie.
+            This movie could not be loaded
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-zinc-300 sm:text-base">
             {getErrorMessage(error)}
           </p>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={`/movie/${id}`}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white px-5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-4 focus:ring-white/15"
+            >
+              <RefreshCw aria-hidden="true" className="h-4 w-4" />
+              Try again
+            </a>
+            <Link
+              href="/"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10"
+            >
+              Browse movies
+            </Link>
+          </div>
         </section>
       </main>
     );
@@ -105,7 +139,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
           href="/"
           className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 transition hover:text-white"
         >
-          <ChevronLeft/>
+          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           Back to movies
         </Link>
 
