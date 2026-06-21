@@ -4,6 +4,7 @@ import { AlertTriangle, RefreshCw } from "lucide-react";
 
 type ErrorStateProps = {
   message: string;
+  onRetry: () => void;
 };
 
 function getFriendlyMessage(message: string) {
@@ -27,7 +28,7 @@ function getFriendlyMessage(message: string) {
   return "Something went wrong while loading movies. Please try again in a moment.";
 }
 
-export default function ErrorState({ message }: ErrorStateProps) {
+export default function ErrorState({ message, onRetry }: ErrorStateProps) {
   const friendlyMessage = getFriendlyMessage(message);
 
   return (
@@ -46,7 +47,7 @@ export default function ErrorState({ message }: ErrorStateProps) {
       </p>
       <button
         type="button"
-        onClick={() => window.location.reload()}
+        onClick={onRetry}
         className="mt-6 inline-flex h-11 items-center justify-center gap-2 p-4 rounded-xl border border-white/10 bg-white text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-4 focus:ring-white/15"
       >
         <RefreshCw aria-hidden="true" className="h-4 w-4" />

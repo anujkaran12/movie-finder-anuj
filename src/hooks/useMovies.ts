@@ -19,6 +19,7 @@ export function useMovies(query: string, page: number) {
     error: null,
     isLoading: true,
   });
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -63,7 +64,11 @@ export function useMovies(query: string, page: number) {
 
     fetchMovies();
     return () => controller.abort();
-  }, [page, query]);
+  }, [page, query, retryCount]);
 
-  return state;
+  function refetch() {
+    setRetryCount((count) => count + 1);
+  }
+
+  return { ...state, refetch };
 }

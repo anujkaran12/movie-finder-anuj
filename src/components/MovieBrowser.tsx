@@ -18,7 +18,7 @@ export default function MovieBrowser() {
   const searchParams = useSearchParams();
   const query = (searchParams.get("query") ?? "").trim();
   const page = getPage(searchParams.get("page"));
-  const { data, error, isLoading } = useMovies(query, page);
+  const { data, error, isLoading, refetch } = useMovies(query, page);
   const totalPages = data?.total_pages ?? 0;
 
   return (
@@ -51,7 +51,7 @@ export default function MovieBrowser() {
         {isLoading ? (
           <MovieGridSkeleton />
         ) : error ? (
-          <ErrorState message={error} />
+          <ErrorState message={error} onRetry={refetch} />
         ) : query && data?.results.length === 0 ? (
           <EmptyState query={query} />
         ) : data ? (

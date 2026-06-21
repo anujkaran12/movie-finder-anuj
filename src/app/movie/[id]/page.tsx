@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BackButton from "@/components/BackButton";
 import FavoriteButton from "@/components/FavoriteButton";
+import RefreshRouteButton from "@/components/RefreshRouteButton";
 import { getMovieDetails } from "@/lib/tmdb";
-import { AlertTriangle, ChevronLeft, RefreshCw } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
 type MoviePageProps = {
   params: Promise<{ id: string }>;
@@ -69,13 +71,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
 
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col px-5 py-10 sm:px-8 lg:px-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 transition hover:text-white"
-        >
-          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-          Back to movies
-        </Link>
+        <BackButton />
 
         <section
           role="alert"
@@ -94,13 +90,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
             {getErrorMessage(error)}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href={`/movie/${id}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white px-5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-4 focus:ring-white/15"
-            >
-              <RefreshCw aria-hidden="true" className="h-4 w-4" />
-              Try again
-            </a>
+            <RefreshRouteButton />
             <Link
               href="/"
               className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10"
@@ -135,13 +125,7 @@ export default async function MoviePage({ params }: MoviePageProps) {
       )}
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 transition hover:text-white"
-        >
-          <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-          Back to movies
-        </Link>
+        <BackButton />
 
         <article className="mt-10 grid gap-8 md:grid-cols-[minmax(240px,320px)_1fr] md:gap-12">
           <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl shadow-black/50 ring-1 ring-white/10">

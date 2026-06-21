@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, MoveLeft, MoveRight } from "lucide-react";
 import Link from "next/link";
 
 type PaginationProps = {
@@ -15,7 +16,7 @@ function getHref(page: number, query: string) {
 }
 
 const linkStyles =
-  "inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-semibold text-white transition hover:border-white/25 hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10";
+  "inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 text-sm font-medium text-white transition hover:border-white/25 hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10 flex justify-center items-center gap-2";
 
 export default function Pagination({
   currentPage,
@@ -33,6 +34,7 @@ export default function Pagination({
     >
       {safePage > 1 ? (
         <Link href={getHref(safePage - 1, query)} className={linkStyles}>
+          <ArrowLeft strokeWidth={1}/>
           Previous
         </Link>
       ) : (
@@ -40,6 +42,7 @@ export default function Pagination({
           className={`${linkStyles} cursor-not-allowed opacity-40`}
           aria-disabled="true"
         >
+          <ArrowLeft strokeWidth={1}/>
           Previous
         </span>
       )}
@@ -51,6 +54,7 @@ export default function Pagination({
       {safePage < totalPages ? (
         <Link href={getHref(safePage + 1, query)} className={linkStyles}>
           Next
+          <ArrowRight strokeWidth={1}/>
         </Link>
       ) : (
         <span
@@ -58,6 +62,7 @@ export default function Pagination({
           aria-disabled="true"
         >
           Next
+          <ArrowRight strokeWidth={1}/>
         </span>
       )}
     </nav>
